@@ -1,0 +1,116 @@
+input_root: "/absolute/path/to/project-root"
+workspace_root: "/absolute/path/to/project-root/thesis-workflow"
+
+project:
+  mode: thesis_synthesis
+
+input:
+  manuscripts:
+    - "/absolute/path/to/project-root/private-input/paper1.tex"
+    - "/absolute/path/to/project-root/private-input/paper2.tex"
+  simulation_directories:
+    - "/absolute/path/to/project-root/private-input/simulation1"
+    - "/absolute/path/to/project-root/private-input/simulation2"
+  simulation_files:
+    - "/absolute/path/to/project-root/private-input/simulation1.m"
+    - "/absolute/path/to/project-root/private-input/simulation2.m"
+  additional_context:
+    - "/absolute/path/to/project-root/private-input/context1.docx"
+    - "/absolute/path/to/project-root/private-input/context2.tex"
+  reference_roots:
+    - "/absolute/path/to/project-root/private-input/references"
+
+workspace:
+  memory: "memory"
+  drafts: "drafts"
+  outputs: "outputs"
+  reports: "reports"
+  checkpoint: "memory/checkpoint.json"
+
+outputs:
+  tex: "thesis_draft.tex"
+  docx: "thesis_draft.docx"
+
+prompts:
+  required:
+    - source_reader.md
+    - reference_pdf_reader.md
+    - scene_analyst.md
+    - progression_mapper.md
+    - thesis_mainline_builder.md
+    - literature_agent.md
+    - literature_search_tool.md
+    - citation_bank_builder.md
+    - thesis_integration_agent.md
+    - outline_agent.md
+    - blueprint_agent.md
+    - chapter_writer.md
+    - chapter_reviewer.md
+    - academic_style_reviser.md
+    - proof_writer.md
+    - proof_verifier.md
+    - transition_writer.md
+    - experiment_summarizer.md
+    - evidence_bank_builder.md
+    - integrity_audit.md
+    - thesis_reviewer.md
+    - thesis_reviser.md
+    - logic_transfer_checker.md
+    - citation_checker.md
+
+skills:
+  roots:
+    - "~/.agents/skills"
+    - "~/.codex/skills"
+    - "~/.codex/plugins/cache"
+    - ".claude/skills"
+  agent_categories:
+    source_reader: ["latex", "pdf"]
+    reference_pdf_reader: ["pdf", "literature"]
+    progression_mapper: ["writing"]
+    thesis_mainline_builder: ["writing"]
+    literature_agent: ["literature"]
+    thesis_integration_agent: ["writing", "citation"]
+    outline_agent: ["writing"]
+    chapter_writer: ["writing", "latex", "citation"]
+    chapter_reviewer: ["writing", "citation"]
+    academic_style_reviser: ["writing", "latex"]
+    proof_writer: ["writing", "latex"]
+    proof_verifier: ["writing"]
+    transition_writer: ["writing"]
+    experiment_summarizer: ["writing", "citation"]
+    thesis_reviewer: ["writing", "citation"]
+    thesis_reviser: ["writing", "latex", "citation"]
+    final_editor: ["writing", "latex"]
+    citation_checker: ["citation"]
+    exporter: ["latex", "word"]
+
+latex_dependencies:
+  allow_missing_figures: true
+  allowed_roots: []
+
+literature:
+  providers: ["crossref", "arxiv"]
+  # Keep project-specific keywords in your private config.yaml.
+  queries:
+    - "your research topic review"
+    - "your method family comparison"
+  topics:
+    - "theoretical foundations"
+    - "representative methods"
+    - "experimental evidence"
+    - "open limitations"
+
+workflow:
+  max_revision_rounds: 3
+  require_human_on_conflict: true
+  require_new_research_contribution: false
+  require_new_experiment: false
+  forbid_fabricated_results: true
+  forbid_fabricated_citations: true
+  forbid_large_text_reuse: true
+  overlap_min_words: 35
+  overlap_ratio: 0.86
+  require_distinct_writer_reviewer: true
+  # Optional topic-contamination guard. Keep private project terms in config.yaml.
+  forbidden_terms: []
