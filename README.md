@@ -274,66 +274,6 @@ Linux/macOS：
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -s -p no:cacheprovider
 ```
 
-## 发布到 GitHub 前的安全检查
-
-先查看 Git 实际准备纳入的文件：
-
-```powershell
-git status --short
-git ls-files --cached --others --exclude-standard
-```
-
-重点确认以下内容没有出现：
-
-- `.env.local`、`config.yaml`；
-- `memory/`、`drafts/`、`reports/`、`outputs/`；
-- PDF、DOCX、TeX、BibTeX、MATLAB、数据表和实验图片；
-- 日志、checkpoint 和人工决策文件；
-- 个人目录路径，例如 Windows 用户目录或 Unix HOME 目录；
-- 论文题目、作者信息、私有方法名和未发表结果。
-
-推荐首次提交步骤：
-
-```powershell
-.\.venv\Scripts\python.exe scripts\check_public_release.py
-git add .
-git status --short
-git diff --cached --check
-git diff --cached
-```
-
-还可以将私人方法名、论文题目片段作为额外拒绝词：
-
-```powershell
-.\.venv\Scripts\python.exe scripts\check_public_release.py `
-  --deny-term "PrivateMethodName" `
-  --deny-term "Unpublished Paper Title"
-```
-
-只有确认暂存区内容安全后，再执行：
-
-```powershell
-git commit -m "Initial public release"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-本项目不会自动上传任何文件，也不会替你执行 `git push`。
-
-## 安全说明
-
-- `.gitignore` 只能防止普通 `git add .`，无法阻止 `git add -f`；
-- 如果密钥曾经进入 Git 历史，仅新增 `.gitignore` 不够，必须立即轮换密钥并清理历史；
-- 不要将真实材料复制到仓库后再删除并提交，它们仍可能进入历史；
-- 公共仓库建议启用 GitHub Secret Scanning 和 Push Protection；
-- 发布前应在全新目录重新 clone 一次，确认仓库可以安装，同时不包含私人材料。
-
-## 许可证
-
-发布前请根据你的使用方式添加合适的 `LICENSE`。如果复用了第三方 Prompt、
-Skill 或代码，请保留其许可证和必要署名。
-
 ## 第三方参考与致谢
 
 本项目的多 Agent 职责划分、学术审稿维度和中文表达检查思路曾参考以下公开
