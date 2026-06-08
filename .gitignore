@@ -1,0 +1,49 @@
+# === Environment & Secrets ===
+.env.local
+.env
+*.key
+*.pem
+.env.local.example
+# === Config with thesis-specific paths ===
+config.yaml
+
+# === Generated Outputs (contain thesis content) ===
+outputs/
+drafts/
+reports/
+memory/
+backups/
+
+# === Logs ===
+*.log
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Temporary ===
+*.tmp
+*.bak
+*.orig
